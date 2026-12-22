@@ -9,9 +9,14 @@ LINE = (
 
 
 def main() -> None:
+    assert 1 <= len(LINE) <= 100 and "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    tmp = "/output/.entry.txt.tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, "/output/entry.txt")
 
 
 if __name__ == "__main__":
